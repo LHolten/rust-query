@@ -1,5 +1,11 @@
 # Unreleased
 
+- Added support for storing user defined enums with the `StorableTyp` derive.
+
+## Breaking
+
+- Removed lifetime generic from `Mutable` and give out a reference to it instead.
+
 # 0.10.0
 
 - Added `#[rename]` attribute to rename any table or column to be different from 
