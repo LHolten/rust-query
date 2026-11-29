@@ -1,6 +1,8 @@
 # Unreleased
 
 - Added support for storing user defined enums with the `StorableTyp` derive.
+- Fixed `#[index]` on `Option` columns, it was not implemented correctly and
+  would not return `None` rows.
 
 ## Breaking
 

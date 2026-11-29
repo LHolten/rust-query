@@ -260,6 +260,7 @@ fn define_table(
 
                 fn typs(f: &mut ::rust_query::private::TypBuilder<Self::Schema>) {
                     #(f.col::<#col_typ>(#col_rename, #col_span);)*
+                    #(f.check_unique_compatible::<#col_typ_immut>();)*
                     #(#unique_typs;)*
                 }
 

@@ -12,3 +12,4 @@ TODO.md
 /.vscode
 /mutants.out
 /mutants.out.old
+*.zip

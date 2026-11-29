@@ -74,6 +74,8 @@ impl<S> TypBuilder<S> {
         };
         self.ast.indices.insert(Index { def, span });
     }
+
+    pub fn check_unique_compatible<T: DbTyp>(&self) {}
 }
 
 #[diagnostic::on_unimplemented(

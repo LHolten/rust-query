@@ -42,7 +42,8 @@ impl<'inner, S> Rows<'inner, S> {
                 lower::RowLike::Join(join.clone()),
                 name,
             ));
-            self.filter(Expr::adhoc(lower::Expr::Infix(expr, "=", val)));
+            // allow NULL to equal NULL for unique lookups
+            self.filter(Expr::adhoc(lower::Expr::Infix(expr, "IS", val)));
         }
 
         Expr::new_inner(
