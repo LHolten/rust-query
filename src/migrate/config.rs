@@ -161,7 +161,7 @@ impl Config {
             },
         )?;
 
-        #[cfg(feature = "jiff-02")]
+        #[cfg(feature = "jiff-1")]
         inner.create_scalar_function(
             "timestamp_add_nanosecond",
             2,
@@ -183,7 +183,7 @@ impl Config {
             },
         )?;
 
-        #[cfg(feature = "jiff-02")]
+        #[cfg(feature = "jiff-1")]
         inner.create_scalar_function(
             "timestamp_subsec_nanosecond",
             1,
@@ -200,7 +200,7 @@ impl Config {
             },
         )?;
 
-        #[cfg(feature = "jiff-02")]
+        #[cfg(feature = "jiff-1")]
         inner.create_scalar_function(
             "timestamp_to_second",
             1,
@@ -217,7 +217,7 @@ impl Config {
             },
         )?;
 
-        #[cfg(feature = "jiff-02")]
+        #[cfg(feature = "jiff-1")]
         inner.create_scalar_function(
             "timestamp_to_date",
             2,

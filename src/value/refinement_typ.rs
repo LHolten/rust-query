@@ -47,7 +47,7 @@ macro_rules! refinement_typ {
     };
 }
 
-#[cfg(feature = "jiff-02")]
+#[cfg(feature = "jiff-1")]
 refinement_typ!(
     /// Note that timestamps before `0000-01-01 00:00:00` can not be used in an expression.
     /// The reason is that datetimes are represented in sqlite as strings and for negative
@@ -73,7 +73,7 @@ refinement_typ!(
     ),
 );
 
-#[cfg(feature = "jiff-02")]
+#[cfg(feature = "jiff-1")]
 refinement_typ!(
     /// Note that dates before `0000-01-01` can not be used in an expression.
     /// The reason is that dates are represented in sqlite as strings and for negative
@@ -101,7 +101,7 @@ refinement_typ!(bool, i64, |val| val.into(), |val| val != 0, |col| format!(
 ),);
 
 #[test]
-#[cfg(feature = "jiff-02")]
+#[cfg(feature = "jiff-1")]
 fn jiff_check_constraint() {
     use crate::{Database, migration::Config, value::DbTyp};
 
@@ -161,7 +161,7 @@ fn jiff_check_constraint() {
 }
 
 #[test]
-#[cfg(feature = "jiff-02")]
+#[cfg(feature = "jiff-1")]
 fn jiff_check_constraint_date() {
     use crate::{Database, migration::Config, value::DbTyp};
 

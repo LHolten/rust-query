@@ -53,11 +53,11 @@ test = true
 name = "jiff"
 test = true
 harness = false
-required-features = ["jiff-02"]
+required-features = ["jiff-1"]
 
 [[test]]
 name = "chinook"
-required-features = ["jiff-02"]
+required-features = ["jiff-1"]
 
 [dependencies]
 rusqlite = { version = "0.43", default-features = false, features = ["cache"] }
@@ -84,7 +84,7 @@ tempfile = "3.27.0"
 default = ["base0"]
 bundled = ["rusqlite/bundled", "rusqlite/functions"]
 dev = ["dep:k12"]
-jiff-02 = ["dep:jiff", "rusqlite/functions"]
+jiff-1 = ["dep:jiff", "rusqlite/functions"]
 # this feature is required for everything, it allows making
 # anything optional without breaking dependent crates.
 base0 = []
@@ -94,4 +94,4 @@ base0 = []
 __mutants = []
 
 [package.metadata.docs.rs]
-features = ["dev", "jiff-02"]
+features = ["dev", "jiff-1"]

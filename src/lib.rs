@@ -303,7 +303,7 @@ pub trait Table: Sized + 'static {
 }
 
 #[test]
-#[cfg(feature = "jiff-02")]
+#[cfg(feature = "jiff-1")]
 fn compile_tests() {
     let t = trybuild::TestCases::new();
     t.compile_fail("tests/compile/*.rs");

@@ -2,7 +2,7 @@ pub mod aggregate;
 mod db_typ;
 pub mod from_expr;
 pub mod into_expr;
-#[cfg(feature = "jiff-02")]
+#[cfg(feature = "jiff-1")]
 mod jiff_operations;
 mod operations;
 pub mod optional;
@@ -18,10 +18,7 @@ use std::{
 };
 
 use crate::{
-    IntoExpr, Table, lower,
-    mutable::Mutable,
-    private::IntoJoinable,
-    table_row::TableRow,
+    IntoExpr, Table, lower, mutable::Mutable, private::IntoJoinable, table_row::TableRow,
     transaction_scope::TransactionScope,
 };
 pub use db_typ::{
@@ -46,9 +43,9 @@ impl OrdTyp for Vec<u8> {}
 impl OrdTyp for i64 {}
 impl OrdTyp for f64 {}
 impl OrdTyp for bool {}
-#[cfg(feature = "jiff-02")]
+#[cfg(feature = "jiff-1")]
 impl OrdTyp for jiff::Timestamp {}
-#[cfg(feature = "jiff-02")]
+#[cfg(feature = "jiff-1")]
 impl OrdTyp for jiff::civil::Date {}
 
 pub trait BuffTyp: DbTyp {}

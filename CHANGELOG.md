@@ -5,6 +5,7 @@
 ## Breaking
 
 - Removed lifetime generic from `Mutable` and give out a reference to it instead.
+- Replaced `jiff-02` feature with `jiff-1`.
 
 # 0.10.0
 

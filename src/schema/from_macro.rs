@@ -99,7 +99,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(feature = "jiff-02")]
+    #[cfg(feature = "jiff-1")]
     fn test_timestamp_check() {
         let out = <jiff::Timestamp as StorableTyp>::check("foo").unwrap();
         expect_test::expect![[
@@ -109,7 +109,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(feature = "jiff-02")]
+    #[cfg(feature = "jiff-1")]
     fn test_date_check() {
         let out = <jiff::civil::Date as StorableTyp>::check("foo").unwrap();
         expect_test::expect![[r#""foo" IS ltrim(date("foo"), '-')"#]].assert_eq(&out);
