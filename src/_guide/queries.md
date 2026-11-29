@@ -5,6 +5,8 @@ All code below assumes that you have a `txn: &Transaction<Chinook>` (read rights
 
 ## Baby's first query:
 ```rust
+# use rust_query::{FromExpr, IntoExpr, Select, TableRow, Transaction};
+# use rust_query::private::doctest_chinook::*;
 fn paris_customer_emails(txn: &Transaction<Chinook>) -> Vec<String> {
     txn.query(|rows| {
         let customer = rows.join(Customer);
@@ -12,6 +14,7 @@ fn paris_customer_emails(txn: &Transaction<Chinook>) -> Vec<String> {
         rows.into_vec(&customer.email)
     })
 }
+# get_txn(|txn| { paris_customer_emails(txn); });
 ```
 <details><summary>The equivalent SQL</summary>
 
@@ -50,6 +53,8 @@ Sometimes you may need to do a manual conversion using `IntoExpr::into_expr` tho
 
 ## Multiple results per row and foreign key joins
 ```rust
+# use rust_query::{FromExpr, IntoExpr, Select, TableRow, Transaction};
+# use rust_query::private::doctest_chinook::*;
 #[derive(Select)]
 struct InvoiceInfo {
     track: String,
@@ -67,6 +72,7 @@ fn invoice_info(txn: &Transaction<Chinook>) -> Vec<InvoiceInfo> {
         })
     })
 }
+# get_txn(|txn| { invoice_info(txn); });
 ```
 <details><summary>The equivalent SQL</summary>
 
@@ -96,10 +102,12 @@ Not always do you need complex expressions for the different result columns.
 That is why there is another derive that makes it easier.
 
 ```rust
+# use rust_query::{FromExpr, IntoExpr, Select, TableRow, Transaction};
+# use rust_query::private::doctest_chinook::*;
 #[derive(FromExpr)]
 #[rust_query(From = Album)]
 struct AlbumInfo {
-    name: String,
+    title: String,
 }
 
 #[derive(FromExpr)]
@@ -117,6 +125,7 @@ fn track_info(txn: &Transaction<Chinook>) -> Vec<TrackInfo> {
         rows.into_vec(TrackInfo::from_expr(track))
     })
 }
+# get_txn(|txn| { track_info(txn); });
 ```
 The `FromExpr` derive can be used to get a subset of table columns and it works over foreign keys!
 This example also shows a more interesting filter.
@@ -129,6 +138,8 @@ The previous section already did this for `genre`, but that was through `FromExp
 You can also do it without the derives:
 
 ```rust
+# use rust_query::{FromExpr, IntoExpr, Select, TableRow, Transaction};
+# use rust_query::private::doctest_chinook::*;
 fn track_info(txn: &Transaction<Chinook>) {
     let tracks: Vec<TableRow<Track>> = txn.query(|rows| {
         let track = rows.join(Track);
@@ -137,10 +148,11 @@ fn track_info(txn: &Transaction<Chinook>) {
     });
 
     for track in tracks {
-        let album = txn.query_one(&track.into_expr().album.name);
+        let album = txn.query_one(&track.into_expr().album.title);
         println!("symphony track in album: {album}")
     }
 }
+# get_txn(|txn| track_info(txn));
 ```
 
 This example is a bit silly, because you could have just retrieved the album name in the original query.
@@ -151,7 +163,7 @@ This makes it different from `Expr`, since an `Expr<S, TableRow<T>>` can change 
 And an `Expr` is not `Copy` or `Ord`.
 
 `TableRow` also proves the existence of the row that it points to.
-This is what makes it possible for `txn.query_one(&track.into_expr().album.name)` to guarantee that it can evaluate the expression and that it will have exactly one result.
+This is what makes it possible for `txn.query_one(&track.into_expr().album.title)` to guarantee that it can evaluate the expression and that it will have exactly one result.
 We don't want deletions to invalidate `TableRow`, so that is why `TableRow` can not be moved between transactions.
 
 ## Unique constraints

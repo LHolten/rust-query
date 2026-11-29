@@ -188,6 +188,7 @@ pub mod private {
     };
     pub use crate::writable::Reader;
 
+    #[cfg(feature = "__doctest")]
     pub mod doctest_aggregate {
         #[crate::migration::schema(M)]
         pub mod vN {
@@ -205,6 +206,68 @@ pub mod private {
         }
     }
 
+    #[cfg(feature = "__doctest")]
+    /// Subset of the Chinook schema used by the query guide.
+    pub mod doctest_chinook {
+        use crate::{Database, Transaction, migrate::config::Config, migration};
+
+        #[migration::schema(Chinook)]
+        pub mod vN {
+            use crate::TableRow;
+
+            pub struct Album {
+                pub title: String,
+                #[index]
+                pub artist: TableRow<Artist>,
+            }
+            pub struct Artist {
+                #[unique]
+                pub name: String,
+            }
+            pub struct Customer {
+                pub first_name: String,
+                pub last_name: String,
+                pub city: String,
+                pub country: String,
+                #[unique]
+                pub email: String,
+            }
+            pub struct Genre {
+                #[unique]
+                pub name: String,
+            }
+            pub struct Invoice {
+                #[index]
+                pub customer: TableRow<Customer>,
+                pub total: f64,
+            }
+            pub struct InvoiceLine {
+                pub invoice: TableRow<Invoice>,
+                pub track: TableRow<Track>,
+                pub unit_price: f64,
+                pub quantity: i64,
+            }
+            pub struct Track {
+                pub name: String,
+                #[index]
+                pub album: TableRow<Album>,
+                #[index]
+                pub genre: TableRow<Genre>,
+                pub composer: Option<String>,
+                pub milliseconds: i64,
+                pub bytes: i64,
+                pub unit_price: f64,
+            }
+        }
+        pub use v0::*;
+
+        #[cfg_attr(false, mutants::skip)]
+        pub fn get_txn(f: impl Send + FnOnce(&'static Transaction<Chinook>)) {
+            Database::new(Config::open_in_memory()).transaction(f)
+        }
+    }
+
+    #[cfg(feature = "__doctest")]
     pub mod doctest {
         use crate::{Database, Transaction, migrate::config::Config, migration};
 

@@ -79,6 +79,7 @@ axum = "0.8.9"
 serde = { version = "1.0.229", features = ["derive"] }
 static_assertions = "1.1.0"
 tempfile = "3.27.0"
+rust-query = { path = ".", features = ["__doctest"] }
 
 [features]
 default = ["base0"]
@@ -92,6 +93,8 @@ base0 = []
 # this adds some additional default impls to help run cargo-mutants on rust-query.
 # do not enable this for other reasons.
 __mutants = []
+# adds some example schemas for use in doctests.
+__doctest = []
 
 [package.metadata.docs.rs]
 features = ["dev", "jiff-1"]
