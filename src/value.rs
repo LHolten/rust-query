@@ -112,19 +112,6 @@ impl<S, T: DbTyp> Debug for Expr<'_, S, T> {
     }
 }
 
-impl<'column, S, T: DbTyp> Expr<'column, S, T> {
-    /// Extremely easy to use API. Should only be used by the macro to implement migrations.
-    #[doc(hidden)]
-    pub fn _migrate<OldS>(prev: impl IntoExpr<'column, OldS>) -> Self {
-        let prev = prev.into_expr().inner;
-        Self::new(prev)
-    }
-}
-
-pub fn adhoc_expr<S, T: DbTyp>(f: lower::Expr) -> Expr<'static, S, T> {
-    Expr::adhoc(f)
-}
-
 pub fn new_column<'x, S, C: DbTypOpt, T: Table>(
     table: impl IntoExpr<'x, S, Typ = TableRow<T>>,
     name: &'static str,

@@ -2,12 +2,12 @@ use std::{borrow::Cow, convert::Infallible, fmt::Debug, marker::PhantomData, rc:
 
 use crate::{
     Table, TableRow,
-    table_row::TableRowInner,
     lower::{
         self,
         emit::{self, IndexMap},
         ord_rc::OrdRc,
     },
+    table_row::TableRowInner,
 };
 
 /// Error type that is used by [crate::Transaction::insert] and [crate::Mutable::unique] when

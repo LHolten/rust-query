@@ -167,7 +167,7 @@ impl<'outer, 'inner, S: 'static> Aggregate<'outer, 'inner, S> {
     /// assert_eq!(count2, 0);
     /// # });
     /// ```
-    pub fn count_distinct<T: DbTyp + 'static>(
+    pub fn count_distinct<T: DbTyp>(
         &self,
         val: impl IntoExpr<'inner, S, Typ = T>,
     ) -> Expr<'outer, S, i64> {

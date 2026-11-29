@@ -177,7 +177,7 @@ impl<'outer, 'inner, S> Optional<'outer, 'inner, S> {
     /// assert_eq!(val2, None);
     /// # });
     /// ```
-    pub fn then<T: DbTyp + 'outer>(
+    pub fn then<T: DbTyp>(
         &self,
         col: impl IntoExpr<'inner, S, Typ = T>,
     ) -> Expr<'outer, S, Option<T>> {

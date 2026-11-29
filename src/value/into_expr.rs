@@ -3,7 +3,7 @@ use std::rc::Rc;
 use crate::{
     Expr, Lazy, Table, TableRow,
     lower::{self, ord_rc::OrdRc},
-    value::{DbTyp, db_typ::DbTypOpt},
+    value::{DbTyp, DbTypOpt},
 };
 
 /// Trait for all values that can be used as expressions in queries.

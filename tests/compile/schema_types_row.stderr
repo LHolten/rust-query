@@ -262,7 +262,7 @@ note: required because it appears within the type `v0::Table`
 6 |     pub struct Table {
   |                ^^^^^
 note: required by an implicit `Sized` bound in `TableRow`
- --> src/db.rs
+ --> src/table_row.rs
   |
   | pub struct TableRow<T: Table> {
   |                     ^ required by the implicit `Sized` requirement on this type parameter in `TableRow`
