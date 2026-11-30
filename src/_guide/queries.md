@@ -127,6 +127,16 @@ fn track_info(txn: &Transaction<Chinook>) -> Vec<TrackInfo> {
 }
 # get_txn(|txn| { track_info(txn); });
 ```
+<details><summary>The equivalent SQL</summary>
+
+```sql
+SELECT track.name, track.genre, album.title
+FROM track AS track
+JOIN album ON track.album = album.id
+WHERE track.name GLOB 'Symphony*'
+```
+</details>
+
 The `FromExpr` derive can be used to get a subset of table columns and it works over foreign keys!
 This example also shows a more interesting filter.
 
@@ -154,6 +164,20 @@ fn track_info(txn: &Transaction<Chinook>) {
 }
 # get_txn(|txn| track_info(txn));
 ```
+<details><summary>The equivalent SQL</summary>
+
+```sql
+SELECT track.id
+FROM track AS track
+WHERE track.name GLOB 'Symphony*'
+
+-- then for each track
+SELECT album.title
+FROM track
+JOIN album ON track.album = album.id
+WHERE track.id = $1
+```
+</details>
 
 This example is a bit silly, because you could have just retrieved the album name in the original query.
 What it does show is that `TableRow<Track>` is a useful type. 
