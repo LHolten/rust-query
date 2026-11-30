@@ -15,7 +15,7 @@ use crate::{
     },
     migrate::{Renderable, Schema, check_schema, schema_version, user_version},
     private::{IntoJoinable, Reader},
-    query::{OwnedRows, Query, track_stmt},
+    query::{OwnedRows, Query},
     rows::Rows,
     schema::read::Pragma,
     transaction_scope::TransactionScope,
@@ -445,13 +445,12 @@ impl<S: Schema> TransactionWeak<S> {
 }
 
 fn try_insert_private<T: Table>(val: T) -> Result<TableRow<T>, T::Conflict> {
-    let table = lower::JoinableTable::Table(T::NAME, None);
     let mut reader = Reader::default();
     T::read(&val, &mut reader);
 
     let mut stmt = emit::Stmt::default();
     stmt.write("INSERT INTO ");
-    table.emit(&mut stmt);
+    lower::JoinableTable::Table(T::NAME, None).emit(&mut stmt);
 
     if reader.builder.is_empty() {
         // values always has at least one column, so we leave it out when there are no columns
@@ -469,43 +468,14 @@ fn try_insert_private<T: Table>(val: T) -> Result<TableRow<T>, T::Conflict> {
         }
         stmt.write(")");
     }
-    stmt.write(" RETURNING ").write(T::ID);
 
-    let res = TXN.with_borrow(|txn| {
-        let txn = txn.as_ref().unwrap().get();
-        track_stmt(txn, &stmt.sql, &stmt.params);
-
-        let mut statement = txn.prepare_cached(&stmt.sql).unwrap();
-        let mut res = statement
-            .query_map(rusqlite::params_from_iter(stmt.params), |row| {
-                Ok(TableRow::<T>::from_sql(row.get_ref(T::ID)?.as_i64()?))
-            })
-            .unwrap();
-
-        res.next().unwrap()
-    });
-
-    match res {
-        Ok(id) => Ok(id),
-        Err(rusqlite::Error::SqliteFailure(kind, Some(msg)))
-            if kind.code == ErrorCode::ConstraintViolation =>
-        {
-            // val looks like "UNIQUE constraint failed: playlist_track.playlist, playlist_track.track"
-            let res = TXN.with_borrow(|txn| {
-                let txn = txn.as_ref().unwrap().get();
-                <T::Conflict as FromConflict>::from_conflict(
-                    txn,
-                    JoinableTableWithId {
-                        name: table,
-                        main_column: T::ID,
-                    },
-                    reader.builder,
-                    msg,
-                )
-            });
-            Err(res)
+    match execute_stmt(stmt) {
+        Ok(1) => {
+            let idx = TXN.with_borrow(|txn| txn.as_ref().unwrap().get().last_insert_rowid());
+            Ok(TableRow::from_sql(idx))
         }
-        Err(err) => panic!("{err:?}"),
+        Ok(n) => panic!("unexpected number of inserts: {n}"),
+        Err(msg) => Err(conflict::<T>(reader.builder, msg)),
     }
 }
 
@@ -537,6 +507,15 @@ pub(crate) fn try_update_private<T: Table>(
     ));
     stmt.write_param(&OrdRc(Rc::new(row.inner.idx.into())));
 
+    match execute_stmt(stmt) {
+        Ok(1) => Ok(()),
+        Ok(n) => panic!("unexpected number of updates: {n}"),
+        Err(msg) => Err(conflict::<T>(reader.builder, msg)),
+    }
+}
+
+/// The error `msg` currently looks like "UNIQUE constraint failed: playlist_track.playlist, playlist_track.track"
+pub(crate) fn execute_stmt(stmt: emit::Stmt) -> Result<usize, String> {
     let res = TXN.with_borrow(|txn| {
         let txn = txn.as_ref().unwrap().get();
 
@@ -545,26 +524,30 @@ pub(crate) fn try_update_private<T: Table>(
     });
 
     match res {
-        Ok(1) => Ok(()),
-        Ok(n) => panic!("unexpected number of updates: {n}"),
+        Ok(n) => Ok(n),
         Err(rusqlite::Error::SqliteFailure(kind, Some(msg)))
             if kind.code == ErrorCode::ConstraintViolation =>
         {
-            // `msg` looks like "UNIQUE constraint failed: playlist_track.playlist, playlist_track.track"
-            let res = TXN.with_borrow(|txn| {
-                let txn = txn.as_ref().unwrap().get();
-                <T::Conflict as FromConflict>::from_conflict(
-                    txn,
-                    lower::JoinableTableWithId {
-                        name: lower::JoinableTable::Table(T::NAME, None),
-                        main_column: T::ID,
-                    },
-                    reader.builder,
-                    msg,
-                )
-            });
-            Err(res)
+            Err(msg)
         }
         Err(err) => panic!("{err:?}"),
     }
+}
+
+fn conflict<T: Table>(
+    cols: Vec<(&'static str, OrdRc<rusqlite::types::Value>)>,
+    msg: String,
+) -> T::Conflict {
+    TXN.with_borrow(|txn| {
+        let txn = txn.as_ref().unwrap().get();
+        <T::Conflict as FromConflict>::from_conflict(
+            txn,
+            JoinableTableWithId {
+                name: lower::JoinableTable::Table(T::NAME, None),
+                main_column: T::ID,
+            },
+            cols,
+            msg,
+        )
+    })
 }

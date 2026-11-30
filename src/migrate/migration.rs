@@ -1,7 +1,5 @@
 use std::{collections::HashMap, convert::Infallible, marker::PhantomData, ops::Deref};
 
-use rusqlite::ErrorCode;
-
 use crate::{
     Lazy, Table, TableRow, Transaction, aggregate,
     lower::{
@@ -10,7 +8,7 @@ use crate::{
         ord_rc::OrdRc,
     },
     private::Reader,
-    transaction::TXN,
+    transaction::execute_stmt,
 };
 
 pub trait Migrateable: Table<MigrateFrom: Table<Schema = Self::FromSchema>> {
@@ -171,22 +169,10 @@ fn try_insert_migrated<T: Migrateable>(
     ));
     stmt.write_param(&OrdRc::new(row.inner.idx));
 
-    let res = TXN.with_borrow(|txn| {
-        let txn = txn.as_ref().unwrap().get();
-
-        let mut statement = txn.prepare_cached(&stmt.sql).unwrap();
-        statement.execute(rusqlite::params_from_iter(stmt.params))
-    });
-
-    match res {
+    match execute_stmt(stmt) {
         Ok(1) => Ok(()),
         Ok(n) => panic!("expected to insert one row, but inserted {n}"),
-        Err(rusqlite::Error::SqliteFailure(kind, _))
-            if kind.code == ErrorCode::ConstraintViolation =>
-        {
-            Err(())
-        }
-        Err(err) => panic!("{err:?}"),
+        Err(_msg) => Err(()),
     }
 }
 
