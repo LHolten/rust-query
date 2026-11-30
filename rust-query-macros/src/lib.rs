@@ -14,7 +14,6 @@ mod refinement;
 mod table;
 mod unique;
 
-#[doc(hidden)]
 #[proc_macro_attribute]
 pub fn schema(
     attr: proc_macro::TokenStream,
@@ -30,7 +29,6 @@ pub fn schema(
     .into()
 }
 
-#[doc(hidden)]
 #[proc_macro_derive(Select)]
 pub fn from_row(item: proc_macro::TokenStream) -> proc_macro::TokenStream {
     let item = syn::parse_macro_input!(item as ItemStruct);
@@ -41,7 +39,6 @@ pub fn from_row(item: proc_macro::TokenStream) -> proc_macro::TokenStream {
     .into()
 }
 
-#[doc(hidden)]
 #[proc_macro_derive(FromExpr, attributes(rust_query))]
 pub fn from_expr_macro(item: proc_macro::TokenStream) -> proc_macro::TokenStream {
     let item = syn::parse_macro_input!(item as ItemStruct);
@@ -52,7 +49,6 @@ pub fn from_expr_macro(item: proc_macro::TokenStream) -> proc_macro::TokenStream
     .into()
 }
 
-#[doc(hidden)]
 #[proc_macro_derive(StorableTyp)]
 pub fn refinement_derive(item: proc_macro::TokenStream) -> proc_macro::TokenStream {
     let item = syn::parse_macro_input!(item as ItemEnum);

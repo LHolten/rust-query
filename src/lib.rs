@@ -104,6 +104,7 @@ pub use value::{Expr, into_expr::IntoExpr, optional::optional};
 /// }
 /// # fn main() {}
 /// ```
+#[doc(inline)]
 pub use rust_query_macros::Select;
 
 /// Use in combination with `#[rust_query(From = Thing)]` to specify which tables
@@ -134,8 +135,10 @@ pub use rust_query_macros::Select;
 /// }
 /// # fn main() {}
 /// ```
+#[doc(inline)]
 pub use rust_query_macros::FromExpr;
 
+#[doc(inline)]
 pub use rust_query_macros::StorableTyp;
 
 use crate::error::FromConflict;
@@ -163,6 +166,7 @@ pub mod migration {
     pub use crate::schema::dev::hash_schema;
 
     #[doc = include_str!("schema/_schema.md")]
+    #[doc(inline)]
     pub use rust_query_macros::schema;
 }
 
