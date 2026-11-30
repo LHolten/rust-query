@@ -31,13 +31,13 @@ Refer to the documentation of [migration::schema] for more information on availa
 
 All mutation requires a mutable [Transaction], which can be obtained using [Database::transaction_mut] or [Database::transaction_mut_ok].
 
-All mutation are done using [Transaction::insert], [TransactionScope::mutable] and [TransactionWeak::delete] methods. In some cases it is possible to use the more ergonomic [Transaction::insert_ok] and [TransactionWeak::delete_ok].
+All mutations are done using [Transaction::insert], [TransactionScope::mutable] and [TransactionWeak::delete] methods. In some cases it is possible to use the more ergonomic [Transaction::insert_ok] and [TransactionWeak::delete_ok].
 
 Deleting is special as it requires the [Transaction] to be downgraded using [Transaction::downgrade]. This signals that all [TableRow] have lost their proof of existence, since rows can now be deleted.
 
 Mutation is kind of similar because it requires creating a non static scope with [Transaction::scope]. This
-is required because otherwise the "active record" like rows could be kept indefinitly, while the transaction
-that they borrows from would still end.
+is required because otherwise the "active record" like rows could be kept indefinitely, while the transaction
+that they borrow from would still end.
 
 # Queries
 

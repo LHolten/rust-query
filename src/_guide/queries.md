@@ -1,9 +1,10 @@
-Rust query's primary goal is to make it super easy to write queries!
+Guide for everything about queries.
+
 Having preliminary knowledge about SQL is not required. 
 However, we will show the equivalent SQL for each `rust-query` query since that is useful for those that do know SQL.
 All code below assumes that you have a `txn: &Transaction<Chinook>` (read rights on a sqlite db with chinook schema).
 
-## Baby's first query:
+## Retrieving some data
 ```rust
 # use rust_query::{FromExpr, IntoExpr, Select, TableRow, Transaction};
 # use rust_query::doctest::chinook::*;
@@ -38,7 +39,7 @@ For that reason all the other things you see in this query are [Expr] "expressio
 For example `customer`, `customer.city`, `customer.email`, `customer.city.eq("Paris")` are all [Expr].
 
 
-## Expression and values
+## Expressions and values
 
 As seen in the previous section, `rust-query` makes a lot of use of one "expression" like type: [Expr]. 
 You can think of `Expr<S, T>` as a function `fn(S) -> T`. It maps data in schema `S` to a value `T`.
@@ -198,3 +199,6 @@ you can do `MyTable.pub_id("foo")` to get an `Expr<'static, Schema, Option<Table
 The unique constraint can not prove that the row still exists, but at least it can prove that there
 is at most one.
 Learn more about this in the [rust_query::migration::schema] docs.
+
+# WIP
+More sections to come.
