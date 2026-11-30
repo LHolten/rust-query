@@ -1,4 +1,4 @@
-# Unreleased
+# 0.11.0
 
 - Added support for storing user defined enums with the `Column` derive.
 - Fixed `#[index]` on `Option` columns, it was not implemented correctly and
@@ -36,7 +36,6 @@ This means that the `Mutable` type will now automatically have a non lexical lif
 makes it easier to use. 
   - The `Transaction::mutable` and `Transaction::mutable_vec` have moved to `TransactionScope`.
   - `Mutable::into_table_row` is renamed to `Mutable::table_row` and takes self by reference.
-
 
 # 0.9.2
 
