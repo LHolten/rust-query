@@ -11,11 +11,19 @@ pub enum Quality {
 }
 
 #[schema(Schema)]
+#[version(0..=1)]
 pub mod vN {
     use crate::Quality;
 
     pub struct Item {
         pub quality: Quality,
+    }
+
+    pub struct Migrating {
+        #[version(..1)]
+        pub before: Quality,
+        #[version(1..)]
+        pub after: Quality,
     }
 }
 use crate::v0::*;
@@ -38,4 +46,21 @@ fn test() {
         .query_one(sql, (), |row| row.get(0))
         .unwrap();
     expect![[r#"CREATE TABLE "item" ("id" INTEGER PRIMARY KEY, "quality" TEXT NOT NULL CHECK ("quality" IN ('bar', 'foo'))) STRICT"#]].assert_eq(&res);
+}
+
+#[test]
+fn migrate() {
+    Database::migrator(Config::open_in_memory())
+        .unwrap()
+        .migrate(|txn| v0::migrate::Schema {
+            migrating: txn.migrate_ok(|old: rust_query::Lazy<'_, Migrating>| {
+                v0::migrate::Migrating {
+                    // migration is possible even if clone is not implemented
+                    after: match old.before {
+                        Quality::Foo => Quality::Foo,
+                        Quality::Bar => Quality::Bar,
+                    },
+                }
+            }),
+        });
 }
