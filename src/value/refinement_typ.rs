@@ -40,8 +40,8 @@ macro_rules! refinement_typ {
         impl<'column, S> $crate::IntoExpr<'column, S> for $typ {
             type Typ = Self;
 
-            fn into_expr(&self) -> $crate::Expr<'column, S, Self::Typ> {
-                $crate::private::db_typ_to_expr(self.clone())
+            fn into_expr(self) -> $crate::Expr<'column, S, Self::Typ> {
+                $crate::private::db_typ_to_expr(self)
             }
         }
     };
