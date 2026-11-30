@@ -145,7 +145,7 @@ pub use rust_query_macros::FromExpr;
 /// SQLite does not really have support for enums, but we can get something that is close by using
 /// strings that have a check constraint to make sure it is one of the correct variants.
 ///
-/// For an enum like
+/// The derive can only be applied to enum with unit variants:
 /// ```rust
 /// # use rust_query::Column;
 /// #[derive(Column)]
@@ -156,10 +156,18 @@ pub use rust_query_macros::FromExpr;
 /// }
 /// ```
 ///
-/// It will create a check constraint `'col' IN ("pending", "done", "error")`.
+/// It will create a check constraint `"col" IN ('done', 'error', 'pending')`.
+/// As you can see the variants are renamed to "snake_case" (may be possible to customize in the future).
+/// The variant names are also sorted so that the Rust variants can be re-ordered freely.
 ///
 /// The derive will also implement [IntoExpr] for your type to make it possible to use it in queries.
 /// Of course it is also possible to retrieve the type from the database with [FromExpr], [Lazy] etc.
+///
+/// ## Migration
+///
+/// Adding or removing enum variants requires temporary duplication of the enum for now.
+/// The duplicated enum then makes it possible to write the migration from the old to the new enum.
+/// And after it is fully deployed, you can remove the old enum and the migration.
 pub use rust_query_macros::Column;
 
 use crate::error::FromConflict;
