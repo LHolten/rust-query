@@ -4,7 +4,7 @@ use rust_query::{
     migration::{Config, schema},
 };
 
-#[derive(Clone, Debug, PartialEq, StorableTyp)]
+#[derive(Debug, PartialEq, StorableTyp)]
 pub enum Quality {
     Foo,
     Bar,

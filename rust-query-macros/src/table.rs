@@ -299,8 +299,8 @@ fn define_table(
                     &mut val.#private
                 }
 
-                fn read(&self, f: &mut ::rust_query::private::Reader) {
-                    #(f.col::<#col_typ>(#col_rename, ::std::clone::Clone::clone(&self.#col_ident));)*
+                fn read(self, f: &mut ::rust_query::private::Reader) {
+                    #(f.col::<#col_typ>(#col_rename, self.#col_ident);)*
                 }
                 fn mutable_into_insert(val: Self::Mutable) -> Self {
                     Self {

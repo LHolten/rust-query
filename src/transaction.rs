@@ -446,7 +446,7 @@ impl<S: Schema> TransactionWeak<S> {
 
 fn try_insert_private<T: Table>(val: T) -> Result<TableRow<T>, T::Conflict> {
     let mut reader = Reader::default();
-    T::read(&val, &mut reader);
+    T::read(val, &mut reader);
 
     let mut stmt = emit::Stmt::default();
     stmt.write("INSERT INTO ");
@@ -485,7 +485,7 @@ pub(crate) fn try_update_private<T: Table>(
 ) -> Result<(), T::Conflict> {
     let val = T::mutable_into_insert(val);
     let mut reader = Reader::default();
-    T::read(&val, &mut reader);
+    T::read(val, &mut reader);
 
     let mut stmt = emit::Stmt::default();
     stmt.write("UPDATE ");

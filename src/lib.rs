@@ -330,7 +330,7 @@ pub trait Table: Sized + 'static {
     type Lazy<'t>;
 
     #[doc(hidden)]
-    fn read(&self, f: &mut Reader);
+    fn read(self, f: &mut Reader);
 
     #[doc(hidden)]
     type Select;
