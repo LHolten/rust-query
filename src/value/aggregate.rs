@@ -41,7 +41,7 @@ impl<'outer, 'inner, S: 'static> Aggregate<'outer, 'inner, S> {
     /// Return the average value in a column, this is [None] if there are zero rows.
     ///
     /// ```
-    /// # use rust_query::private::doctest_aggregate::*;
+    /// # use rust_query::{aggregate, doctest::val::*};
     /// # get_txn(|txn| {
     /// for x in [1, 2, 3] {
     ///     txn.insert_ok(Val { x });
@@ -65,7 +65,7 @@ impl<'outer, 'inner, S: 'static> Aggregate<'outer, 'inner, S> {
     /// Return the maximum value in a column, this is [None] if there are zero rows.
     ///
     /// ```
-    /// # use rust_query::private::doctest_aggregate::*;
+    /// # use rust_query::{aggregate, doctest::val::*};
     /// # get_txn(|txn| {
     /// for x in [-100, 10, 42] {
     ///     txn.insert_ok(Val { x });
@@ -92,7 +92,7 @@ impl<'outer, 'inner, S: 'static> Aggregate<'outer, 'inner, S> {
     /// Return the minimum value in a column, this is [None] if there are zero rows.
     ///
     /// ```
-    /// # use rust_query::private::doctest_aggregate::*;
+    /// # use rust_query::{aggregate, doctest::val::*};
     /// # get_txn(|txn| {
     /// for x in [-100, 10, 42] {
     ///     txn.insert_ok(Val { x });
@@ -119,7 +119,7 @@ impl<'outer, 'inner, S: 'static> Aggregate<'outer, 'inner, S> {
     /// Return the sum of a column.
     ///
     /// ```
-    /// # use rust_query::private::doctest_aggregate::*;
+    /// # use rust_query::{aggregate, doctest::val::*};
     /// # get_txn(|txn| {
     /// for x in [-100, 10, 42] {
     ///     txn.insert_ok(Val { x });
@@ -151,7 +151,7 @@ impl<'outer, 'inner, S: 'static> Aggregate<'outer, 'inner, S> {
     /// Return the number of distinct values in a column.
     ///
     /// ```
-    /// # use rust_query::private::doctest_aggregate::*;
+    /// # use rust_query::{aggregate, doctest::val::*};
     /// # get_txn(|txn| {
     /// for x in [-100, 10, 42, 10] {
     ///     txn.insert_ok(Val { x });
@@ -183,7 +183,7 @@ impl<'outer, 'inner, S: 'static> Aggregate<'outer, 'inner, S> {
     /// Return whether there are any rows.
     ///
     /// ```
-    /// # use rust_query::private::doctest_aggregate::*;
+    /// # use rust_query::{aggregate, doctest::val::*};
     /// # get_txn(|txn| {
     /// for x in [10, 42, 10] {
     ///     txn.insert_ok(Val { x });

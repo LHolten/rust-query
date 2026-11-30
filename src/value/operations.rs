@@ -12,7 +12,7 @@ impl<'column, S, T: NumTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(1.into_expr().add(2)), 3);
     /// assert_eq!(txn.query_one(1.0.into_expr().add(2.0)), 3.0);
     /// # });
@@ -27,7 +27,7 @@ impl<'column, S, T: NumTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(1.into_expr().sub(2)), -1);
     /// assert_eq!(txn.query_one(1.0.into_expr().sub(2.0)), -1.0);
     /// # });
@@ -42,7 +42,7 @@ impl<'column, S, T: NumTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().mul(3)), 6);
     /// assert_eq!(txn.query_one(2.0.into_expr().mul(3.0)), 6.0);
     /// # });
@@ -60,7 +60,7 @@ impl<'column, S, T: NumTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(5.into_expr().div(3)), 1);
     /// assert_eq!(txn.query_one((-5).into_expr().div(3)), -1);
     /// assert_eq!(txn.query_one(1.0.into_expr().div(2.0)), 0.5);
@@ -79,7 +79,7 @@ impl<'column, S, T: NumTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().sign()), 1);
     /// assert_eq!(txn.query_one((-5.0).into_expr().sign()), -1);
     /// assert_eq!(txn.query_one((-0.0).into_expr().sign()), 0);
@@ -94,7 +94,7 @@ impl<'column, S, T: NumTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().abs()), 2);
     /// assert_eq!(txn.query_one((-5.0).into_expr().abs()), 5.0);
     /// # });
@@ -110,7 +110,7 @@ impl<'column, S, T: OrdTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().lt(3)), true);
     /// assert_eq!(txn.query_one(1.into_expr().lt(1)), false);
     /// assert_eq!(txn.query_one(3.0.into_expr().lt(1.0)), false);
@@ -126,7 +126,7 @@ impl<'column, S, T: OrdTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().lte(2)), true);
     /// assert_eq!(txn.query_one(3.0.into_expr().lte(1.0)), false);
     /// # });
@@ -141,7 +141,7 @@ impl<'column, S, T: OrdTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().gt(2)), false);
     /// assert_eq!(txn.query_one(3.0.into_expr().gt(1.0)), true);
     /// # });
@@ -156,7 +156,7 @@ impl<'column, S, T: OrdTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().gte(3)), false);
     /// assert_eq!(txn.query_one(3.0.into_expr().gte(3.0)), true);
     /// # });
@@ -171,7 +171,7 @@ impl<'column, S, T: OrdTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().max(3)), 3);
     /// assert_eq!(txn.query_one(5.0.into_expr().max(3.0)), 5.0);
     /// # });
@@ -186,7 +186,7 @@ impl<'column, S, T: OrdTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().min(3)), 2);
     /// assert_eq!(txn.query_one(5.0.into_expr().min(3.0)), 3.0);
     /// # });
@@ -203,7 +203,7 @@ impl<'column, S, T: OrdTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().between(2, 3)), true);
     /// assert_eq!(txn.query_one(3.into_expr().between(2, 3)), true);
     /// assert_eq!(txn.query_one(5.into_expr().between(2, 3)), false);
@@ -227,7 +227,7 @@ impl<'column, S, T: DbTyp + 'static> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().eq(2)), true);
     /// assert_eq!(txn.query_one(3.0.into_expr().eq(3.0)), true);
     /// assert_eq!(txn.query_one("test".into_expr().eq("test")), true);
@@ -247,7 +247,7 @@ impl<'column, S, T: DbTyp + 'static> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(2.into_expr().neq(2)), false);
     /// assert_eq!(txn.query_one(3.0.into_expr().neq(3.1)), true);
     /// assert_eq!(txn.query_one("test".into_expr().neq("test")), false);
@@ -269,7 +269,7 @@ impl<'column, S> Expr<'column, S, bool> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(true.into_expr().not()), false);
     /// assert_eq!(txn.query_one(false.into_expr().not()), true);
     /// # });
@@ -283,7 +283,7 @@ impl<'column, S> Expr<'column, S, bool> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(true.into_expr().and(true)), true);
     /// assert_eq!(txn.query_one(false.into_expr().and(true)), false);
     /// assert_eq!(txn.query_one(false.into_expr().and(false)), false);
@@ -299,7 +299,7 @@ impl<'column, S> Expr<'column, S, bool> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(true.into_expr().or(true)), true);
     /// assert_eq!(txn.query_one(false.into_expr().or(true)), true);
     /// assert_eq!(txn.query_one(false.into_expr().or(false)), false);
@@ -317,7 +317,7 @@ impl<'column, S, Typ: DbTyp> Expr<'column, S, Option<Typ>> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(Some(10).into_expr().unwrap_or(5)), 10);
     /// assert_eq!(txn.query_one(None::<String>.into_expr().unwrap_or("foo")), "foo");
     /// # });
@@ -332,7 +332,7 @@ impl<'column, S, Typ: DbTyp> Expr<'column, S, Option<Typ>> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(Some(10).into_expr().is_some()), true);
     /// assert_eq!(txn.query_one(None::<i64>.into_expr().is_some()), false);
     /// # });
@@ -346,7 +346,7 @@ impl<'column, S, Typ: DbTyp> Expr<'column, S, Option<Typ>> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(Some(10).into_expr().is_none()), false);
     /// assert_eq!(txn.query_one(None::<i64>.into_expr().is_none()), true);
     /// # });
@@ -364,7 +364,7 @@ impl<'column, S> Expr<'column, S, i64> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(10.into_expr().to_f64()), 10.0);
     /// # });
     /// ```
@@ -379,7 +379,7 @@ impl<'column, S> Expr<'column, S, i64> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(5.into_expr().div(3)), 1);
     /// assert_eq!(txn.query_one(5.into_expr().modulo(3)), 2);
     /// assert_eq!(txn.query_one((-5).into_expr().div(3)), -1);
@@ -403,7 +403,7 @@ impl<'column, S> Expr<'column, S, f64> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(10.9.into_expr().to_i64()), 10);
     /// assert_eq!(txn.query_one((-10.9).into_expr().to_i64()), -10);
     /// assert_eq!(txn.query_one((342143124.0).into_expr().to_i64()), 342143124);
@@ -420,7 +420,7 @@ impl<'column, S> Expr<'column, S, f64> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(10.9.into_expr().floor()), 10.0);
     /// assert_eq!(txn.query_one((-10.9).into_expr().floor()), -11.0);
     /// assert_eq!(txn.query_one((f64::MIN).into_expr().floor()), f64::MIN);
@@ -436,7 +436,7 @@ impl<'column, S> Expr<'column, S, f64> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(10.9.into_expr().ceil()), 11.0);
     /// assert_eq!(txn.query_one((-10.9).into_expr().ceil()), -10.0);
     /// assert_eq!(txn.query_one((f64::MIN).into_expr().ceil()), f64::MIN);
@@ -455,7 +455,7 @@ impl<'column, S> Expr<'column, S, f64> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(10.85.into_expr().round_with_precision(0)), 11.0);
     /// assert_eq!(txn.query_one((-10.85).into_expr().round_with_precision(0)), -11.0);
     /// assert_eq!(txn.query_one(10.85.into_expr().round_with_precision(1)), 10.8);
@@ -478,7 +478,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("hello world".into_expr().starts_with("hello")), true);
     /// assert_eq!(txn.query_one("hello world".into_expr().starts_with("Hello")), false);
     /// # });
@@ -493,7 +493,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("hello world".into_expr().ends_with("world")), true);
     /// assert_eq!(txn.query_one("hello world".into_expr().ends_with("World")), false);
     /// # });
@@ -508,7 +508,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("rhubarb".into_expr().contains("bar")), true);
     /// assert_eq!(txn.query_one("rhubarb".into_expr().contains("Bar")), false);
     /// # });
@@ -528,7 +528,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("very,cool,list".into_expr().replace(",", "::")), "very::cool::list");
     /// assert_eq!(txn.query_one("rarar".into_expr().replace("rar", "rer")), "rerar");
     /// # });
@@ -548,7 +548,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("abacda".into_expr().ltrim("ab")), "cda");
     /// # });
     /// ```
@@ -562,7 +562,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("adcaba".into_expr().rtrim("ab")), "adc");
     /// # });
     /// ```
@@ -576,7 +576,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("ffzfzf".into_expr().trim("f")), "zfz");
     /// # });
     /// ```
@@ -594,7 +594,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("hello world".into_expr().glob("?ello*")), true);
     /// assert_eq!(txn.query_one("hello world".into_expr().glob("Hell*")), false);
     /// # });
@@ -613,7 +613,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("hello world".into_expr().like("HELLO%")), true);
     /// assert_eq!(txn.query_one("hello world".into_expr().like("he_o%")), false);
     /// # });
@@ -632,7 +632,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("hello ".into_expr().concat("world").concat("!")), "hello world!");
     /// # });
     /// ```
@@ -646,7 +646,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("Hello".into_expr().lower()), "hello");
     /// assert_eq!(txn.query_one("WHAT".into_expr().lower()), "what");
     /// # });
@@ -660,7 +660,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("Hello".into_expr().upper()), "HELLO");
     /// assert_eq!(txn.query_one("what".into_expr().upper()), "WHAT");
     /// # });
@@ -674,7 +674,7 @@ impl<'column, S> Expr<'column, S, String> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("€".into_expr().char_len()), 1);
     /// assert_eq!(txn.query_one("what".into_expr().char_len()), 4);
     /// # });
@@ -692,7 +692,7 @@ impl<'column, S, T: BuffTyp> Expr<'column, S, T> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one("€".into_expr().byte_len()), 3);
     /// assert_eq!(txn.query_one("what".into_expr().byte_len()), 4);
     /// assert_eq!(txn.query_one(vec![1, 2].into_expr().byte_len()), 2);
@@ -709,7 +709,7 @@ impl<'column, S> Expr<'column, S, Vec<u8>> {
     ///
     /// ```
     /// # use rust_query::Expr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// assert_eq!(txn.query_one(Expr::zero_blob(40)), vec![0; 40]);
     /// # });
     /// ```

@@ -151,7 +151,7 @@ impl<S: 'static> Transaction<S> {
     /// Execute a query with multiple results.
     ///
     /// ```
-    /// # use rust_query::{private::doctest::*};
+    /// # use rust_query::{doctest::user::*};
     /// # get_txn(|txn| {
     /// let user_names = txn.query(|rows| {
     ///     let user = rows.join(User);
@@ -178,8 +178,8 @@ impl<S: 'static> Transaction<S> {
     /// Retrieve a single result from the database.
     ///
     /// ```
-    /// # use rust_query::{private::doctest::*, IntoExpr};
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # use rust_query::{doctest::user::*, IntoExpr};
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// let res = txn.query_one("test".into_expr());
     /// assert_eq!(res, "test");
     /// # });
@@ -278,8 +278,8 @@ impl<S: 'static> Transaction<S> {
     /// - 2+ unique constraints => [crate::Conflict].
     ///
     /// ```
-    /// # use rust_query::{private::doctest::*, IntoExpr};
-    /// # rust_query::private::doctest::get_txn(|mut txn| {
+    /// # use rust_query::{doctest::user::*, IntoExpr};
+    /// # rust_query::doctest::user::get_txn(|mut txn| {
     /// let res = txn.insert(User {
     ///     name: "Bob".to_owned(),
     /// });
@@ -314,8 +314,8 @@ impl<S: 'static> Transaction<S> {
     /// to the conflicting row is returned.
     ///
     /// ```
-    /// # use rust_query::{private::doctest::*, IntoExpr};
-    /// # rust_query::private::doctest::get_txn(|mut txn| {
+    /// # use rust_query::{doctest::user::*, IntoExpr};
+    /// # rust_query::doctest::user::get_txn(|mut txn| {
     /// let bob = txn.insert(User {
     ///     name: "Bob".to_owned(),
     /// }).unwrap();

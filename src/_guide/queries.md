@@ -6,7 +6,7 @@ All code below assumes that you have a `txn: &Transaction<Chinook>` (read rights
 ## Baby's first query:
 ```rust
 # use rust_query::{FromExpr, IntoExpr, Select, TableRow, Transaction};
-# use rust_query::private::doctest_chinook::*;
+# use rust_query::doctest::chinook::*;
 fn paris_customer_emails(txn: &Transaction<Chinook>) -> Vec<String> {
     txn.query(|rows| {
         let customer = rows.join(Customer);
@@ -54,7 +54,7 @@ Sometimes you may need to do a manual conversion using `IntoExpr::into_expr` tho
 ## Multiple results per row and foreign key joins
 ```rust
 # use rust_query::{FromExpr, IntoExpr, Select, TableRow, Transaction};
-# use rust_query::private::doctest_chinook::*;
+# use rust_query::doctest::chinook::*;
 #[derive(Select)]
 struct InvoiceInfo {
     track: String,
@@ -103,7 +103,7 @@ That is why there is another derive that makes it easier.
 
 ```rust
 # use rust_query::{FromExpr, IntoExpr, Select, TableRow, Transaction};
-# use rust_query::private::doctest_chinook::*;
+# use rust_query::doctest::chinook::*;
 #[derive(FromExpr)]
 #[rust_query(From = Album)]
 struct AlbumInfo {
@@ -139,7 +139,7 @@ You can also do it without the derives:
 
 ```rust
 # use rust_query::{FromExpr, IntoExpr, Select, TableRow, Transaction};
-# use rust_query::private::doctest_chinook::*;
+# use rust_query::doctest::chinook::*;
 fn track_info(txn: &Transaction<Chinook>) {
     let tracks: Vec<TableRow<Track>> = txn.query(|rows| {
         let track = rows.join(Track);

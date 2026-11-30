@@ -19,7 +19,7 @@ impl<'column, S> Expr<'column, S, jiff::Timestamp> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// use jiff::Timestamp;
     /// assert_eq!(txn.query_one(Timestamp::from_millisecond(123713).unwrap().into_expr().to_second()), 123);
     /// assert_eq!(txn.query_one(Timestamp::from_millisecond(-123713).unwrap().into_expr().to_second()), -123);
@@ -36,7 +36,7 @@ impl<'column, S> Expr<'column, S, jiff::Timestamp> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// use jiff::Timestamp;
     /// assert_eq!(txn.query_one(Timestamp::from_millisecond(123713).unwrap().into_expr().subsec_nanosecond()), 713000000);
     /// assert_eq!(txn.query_one(Timestamp::from_millisecond(-123713).unwrap().into_expr().subsec_nanosecond()), -713000000);
@@ -54,7 +54,7 @@ impl<'column, S> Expr<'column, S, jiff::Timestamp> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// use jiff::Timestamp;
     /// use rust_query::Expr;
     /// assert_eq!(txn.query_one(Expr::from_second(4322)), Timestamp::from_second(4322).unwrap());
@@ -73,7 +73,7 @@ impl<'column, S> Expr<'column, S, jiff::Timestamp> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// use jiff::Timestamp;
     /// use rust_query::Expr;
     /// let ts = Timestamp::from_millisecond(123713).unwrap();
@@ -96,7 +96,7 @@ impl<'column, S> Expr<'column, S, jiff::Timestamp> {
     /// ```
     /// # use rust_query::IntoExpr;
     /// # use std::str::FromStr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// use jiff::Timestamp;
     /// use jiff::tz::TimeZone;
     /// use jiff::civil::Date;
@@ -124,7 +124,7 @@ impl<'column, S> Expr<'column, S, jiff::civil::Date> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// use jiff::civil::date;
     /// assert_eq!(txn.query_one(date(2300, 3, 6).into_expr().year()), 2300);
     /// # });
@@ -142,7 +142,7 @@ impl<'column, S> Expr<'column, S, jiff::civil::Date> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// use jiff::civil::date;
     /// assert_eq!(txn.query_one(date(2300, 3, 6).into_expr().month()), 3);
     /// # });
@@ -160,7 +160,7 @@ impl<'column, S> Expr<'column, S, jiff::civil::Date> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// use jiff::civil::date;
     /// assert_eq!(txn.query_one(date(2300, 3, 6).into_expr().day()), 6);
     /// # });
@@ -183,7 +183,7 @@ impl<'column, S> Expr<'column, S, jiff::civil::Date> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// use jiff::civil::date;
     /// assert_eq!(txn.query_one(date(2300, 3, 6).into_expr().first_of_month(0)), date(2300, 3, 1));
     /// assert_eq!(txn.query_one(date(2300, 3, 6).into_expr().first_of_month(1)), date(2300, 4, 1));
@@ -208,7 +208,7 @@ impl<'column, S> Expr<'column, S, jiff::civil::Date> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// use jiff::civil::date;
     /// assert_eq!(txn.query_one(date(2300, 3, 6).into_expr().add_day(30)), date(2300, 4, 5));
     /// # });

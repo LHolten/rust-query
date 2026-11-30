@@ -13,7 +13,7 @@ use super::{Expr, IntoExpr};
 ///
 /// ```
 /// # use rust_query::IntoExpr;
-/// # rust_query::private::doctest::get_txn(|txn| {
+/// # rust_query::doctest::user::get_txn(|txn| {
 /// # use rust_query::optional;
 /// let res = txn.query_one(optional(|row| {
 ///     let x = row.and(Some("test"));
@@ -26,7 +26,7 @@ use super::{Expr, IntoExpr};
 ///
 /// ```
 /// # use rust_query::IntoExpr;
-/// # rust_query::private::doctest::get_txn(|txn| {
+/// # rust_query::doctest::user::get_txn(|txn| {
 /// # use rust_query::optional;
 /// let res = txn.query_one(optional(|row| {
 ///     let x = row.and(Some("test"));
@@ -64,7 +64,7 @@ impl<'outer, 'inner, S> Optional<'outer, 'inner, S> {
     /// will become [None], from that moment forward.
     ///
     /// ```
-    /// # use rust_query::{private::doctest::*, optional};
+    /// # use rust_query::{doctest::user::*, optional};
     /// # get_txn(|txn| {
     /// let (total1, total2) = txn.query_one(optional(|row| {
     ///     let val1 = row.and(Some(100));
@@ -95,7 +95,7 @@ impl<'outer, 'inner, S> Optional<'outer, 'inner, S> {
     /// Return a [bool] column indicating whether the current row does not exists.
     ///
     /// ```
-    /// # use rust_query::{private::doctest::*, optional};
+    /// # use rust_query::{doctest::user::*, optional};
     /// # get_txn(|txn| {
     /// let (none1, none2) = txn.query_one(optional(|row| {
     ///     let none1 = row.is_none();
@@ -120,7 +120,7 @@ impl<'outer, 'inner, S> Optional<'outer, 'inner, S> {
     /// Return a [bool] column indicating whether the current row exists.
     ///
     /// ```
-    /// # use rust_query::{private::doctest::*, optional};
+    /// # use rust_query::{doctest::user::*, optional};
     /// # get_txn(|txn| {
     /// let (some1, some2) = txn.query_one(optional(|row| {
     ///     let some1 = row.is_some();
@@ -140,7 +140,7 @@ impl<'outer, 'inner, S> Optional<'outer, 'inner, S> {
     /// allows returning an optional value without mutating the [Optional] row.
     ///
     ///  ```
-    /// # use rust_query::{private::doctest::*, optional};
+    /// # use rust_query::{doctest::user::*, optional};
     /// # get_txn(|txn| {
     /// let (val1, val2) = txn.query_one(optional(|row| {
     ///     let val1 = row.and_then(None::<i64>);
@@ -165,7 +165,7 @@ impl<'outer, 'inner, S> Optional<'outer, 'inner, S> {
 
     /// Return [Some] column if the current row exists and [None] column otherwise.
     ///  ```
-    /// # use rust_query::{private::doctest::*, optional};
+    /// # use rust_query::{doctest::user::*, optional};
     /// # get_txn(|txn| {
     /// let (val1, val2) = txn.query_one(optional(|row| {
     ///     let val1 = row.then(1);
@@ -188,7 +188,7 @@ impl<'outer, 'inner, S> Optional<'outer, 'inner, S> {
     /// in a single [Option].
     ///
     ///  ```
-    /// # use rust_query::{private::doctest::*, optional};
+    /// # use rust_query::{doctest::user::*, optional};
     /// # get_txn(|txn| {
     /// let pair = txn.query_one(optional(|row| {
     ///     let val1 = row.and(Some(1));

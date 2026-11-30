@@ -71,7 +71,7 @@ impl<'inner, S> Rows<'inner, S> {
     ///
     /// ```
     /// # use rust_query::IntoExpr;
-    /// # rust_query::private::doctest::get_txn(|txn| {
+    /// # rust_query::doctest::user::get_txn(|txn| {
     /// txn.query(|rows| {
     ///     let a = rows.filter_some(Some(100));
     ///     let b = rows.filter_some(Some(false));
