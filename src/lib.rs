@@ -10,6 +10,7 @@ extern crate self as rust_query;
 pub mod _guide {
     #[doc = include_str!("_guide/queries.md")]
     pub mod queries {}
+    #[cfg(feature = "jiff-1")]
     #[doc = include_str!("_guide/mutations.md")]
     pub mod mutations {}
 }

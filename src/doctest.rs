@@ -98,3 +98,18 @@ pub mod user {
         })
     }
 }
+
+pub mod account {
+    use crate::migration;
+
+    #[migration::schema(MySchema)]
+    pub mod vN {
+        pub struct User {
+            pub name: String,
+            #[unique]
+            pub email: String,
+            pub score: i64,
+        }
+    }
+    pub use v0::*;
+}
