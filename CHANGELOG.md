@@ -3,6 +3,7 @@
 - Added support for storing user defined enums with the `StorableTyp` derive.
 - Fixed `#[index]` on `Option` columns, it was not implemented correctly and
   would not return `None` rows.
+- `TableRow` can now also be compared and sorted inside `Expr`.
 
 ## Breaking
 

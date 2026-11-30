@@ -47,6 +47,7 @@ impl OrdTyp for bool {}
 impl OrdTyp for jiff::Timestamp {}
 #[cfg(feature = "jiff-1")]
 impl OrdTyp for jiff::civil::Date {}
+impl<T: Table> OrdTyp for TableRow<T> {}
 
 pub trait BuffTyp: DbTyp {}
 impl BuffTyp for String {}

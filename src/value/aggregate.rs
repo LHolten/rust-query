@@ -7,7 +7,7 @@ use std::{
 use crate::{
     Expr, IntoExpr, lower,
     rows::Rows,
-    value::{DbTyp, NumTyp},
+    value::{DbTyp, NumTyp, OrdTyp},
 };
 
 /// This is the argument type used for [aggregate].
@@ -83,7 +83,7 @@ impl<'outer, 'inner, S: 'static> Aggregate<'outer, 'inner, S> {
     /// ```
     pub fn max<T>(&self, val: impl IntoExpr<'inner, S, Typ = T>) -> Expr<'outer, S, Option<T>>
     where
-        T: DbTyp,
+        T: OrdTyp,
     {
         let val = val.into_expr().inner;
         Expr::new(self.select_func("max", val))
@@ -110,7 +110,7 @@ impl<'outer, 'inner, S: 'static> Aggregate<'outer, 'inner, S> {
     /// ```
     pub fn min<T>(&self, val: impl IntoExpr<'inner, S, Typ = T>) -> Expr<'outer, S, Option<T>>
     where
-        T: DbTyp,
+        T: OrdTyp,
     {
         let val = val.into_expr().inner;
         Expr::new(self.select_func("min", val))

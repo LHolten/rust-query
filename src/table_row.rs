@@ -5,6 +5,12 @@ use crate::Table;
 /// Row reference that can be used in any query in the same transaction.
 ///
 /// [TableRow] is restricted to a single thread to prevent it from being used in a different transaction.
+///
+/// [TableRow] is ordered, both as a value and as [crate::Expr].
+/// This is to help with stuff like choosing an arbitrary row or ordering of rows.
+/// For this reason the order is consistent between the value and the expression.
+/// However, since this is based on the `rowid` that SQLite assigns to rows, it does not always reflect insertion order.
+/// If you want to iterate in insertion order, then you are advised to use a `created_at` column.
 pub struct TableRow<T: Table> {
     pub(crate) _local: PhantomData<*const ()>,
     pub(crate) inner: TableRowInner<T>,
