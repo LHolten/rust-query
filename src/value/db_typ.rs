@@ -10,7 +10,11 @@ pub type FromLazyOf<'x, T> =
 pub type PrevOf<T> = <T as WrapTyp>::Wrap<<<T as DbTypOpt>::Actual as StorableTyp>::Prev>;
 
 pub fn migrate<T: DbTypOpt<Actual: StorableTyp>>(prev: PrevOf<T>) -> T {
-    T::from_option::<T::Actual>(T::to_option(prev).map(StorableTyp::migrate)).unwrap()
+    T::from_option::<T::Actual>(T::to_option(prev).map(|prev: PrevOf<T::Actual>| {
+        let val: rusqlite::types::Value = prev.out_to_value().into();
+        T::Actual::from_sql(<T::Actual as DbTyp>::Base::base_from_sql((&val).into()))
+    }))
+    .unwrap()
 }
 
 pub fn from_lazy<T: DbTypOpt<Actual: StorableTyp>>(lazy: &FromLazyOf<'_, T>) -> T {
@@ -96,7 +100,6 @@ pub trait StorableTyp: DbTyp {
     fn check(_col: &str) -> Option<String>;
 
     type Prev: DbTyp;
-    fn migrate(prev: Self::Prev) -> Self;
     fn from_lazy(lazy: &<Self::Prev as DbTyp>::Lazy<'_>) -> Self;
 }
 
@@ -168,9 +171,6 @@ impl<T: Table<Referer = ()>> StorableTyp for TableRow<T> {
     }
 
     type Prev = TableRow<T::MigrateFrom>;
-    fn migrate(prev: Self::Prev) -> Self {
-        TableRow::migrate_row(prev)
-    }
 
     fn from_lazy(lazy: &crate::Lazy<'_, T::MigrateFrom>) -> Self {
         TableRow::migrate_row(lazy.table_row())
