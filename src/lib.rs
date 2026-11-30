@@ -140,6 +140,26 @@ pub use rust_query_macros::Select;
 pub use rust_query_macros::FromExpr;
 
 #[doc(inline)]
+/// Derive that makes it possible to use an enum as a column type.
+///
+/// SQLite does not really have support for enums, but we can get something that is close by using
+/// strings that have a check constraint to make sure it is one of the correct variants.
+///
+/// For an enum like
+/// ```rust
+/// # use rust_query::StorableTyp;
+/// #[derive(StorableTyp)]
+/// enum Status {
+///     Pending,
+///     Done,
+///     Error,
+/// }
+/// ```
+///
+/// It will create a check constraint `'col' IN ("pending", "done", "error")`.
+///
+/// The derive will also implement [IntoExpr] for your type to make it possible to use it in queries.
+/// Of course it is also possible to retrieve the type from the database with [FromExpr], [Lazy] etc.
 pub use rust_query_macros::StorableTyp;
 
 use crate::error::FromConflict;
