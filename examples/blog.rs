@@ -94,7 +94,7 @@ fn main() {
     let db = migrate();
     db.transaction_mut_ok(|txn| {
         txn.scope(insert_data);
-        query_data(&txn);
+        query_data(txn);
     })
 }
 

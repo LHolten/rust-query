@@ -93,10 +93,10 @@ impl<S> TransactionScope<S> {
     /// }
     /// # })});
     /// ```
-    pub fn mutable_vec<'t, T: Table<Schema = S>>(
-        &'t mut self,
+    pub fn mutable_vec<T: Table<Schema = S>>(
+        &mut self,
         val: impl IntoJoinable<'static, S, Typ = TableRow<T>>,
-    ) -> Vec<&'t mut Mutable<T>> {
+    ) -> Vec<&mut Mutable<T>> {
         let val = val.into_joinable();
 
         let new_mutable = self.query(|rows| {

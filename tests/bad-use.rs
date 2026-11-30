@@ -24,5 +24,5 @@ fn schema_change() {
            │
         LL │     pub struct Foo;
            ╰╴               ━━━ database has column `name: Option<String>`"#]]
-    .assert_eq(&err.downcast_ref::<String>().unwrap());
+    .assert_eq(err.downcast_ref::<String>().unwrap());
 }

@@ -89,7 +89,7 @@ mod using_v1 {
         let loc: TableRow<Location> = txn.insert_ok(Location {
             name: "Amsterdam".to_owned(),
         });
-        let _ = location_info(&txn, loc);
+        let _ = location_info(txn, loc);
 
         let txn = txn.downgrade();
 
