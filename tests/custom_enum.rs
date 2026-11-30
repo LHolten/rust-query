@@ -6,6 +6,7 @@ use rust_query::{
 
 #[derive(Debug, PartialEq, Column)]
 pub enum Quality {
+    // not alphabetical, to make sure that ordering bugs are caught
     Foo,
     Bar,
 }
@@ -41,11 +42,13 @@ fn test() {
     });
 
     let sql = "SELECT sql FROM sqlite_schema WHERE name = 'item'";
-    let res: String = db
-        .rusqlite_connection()
-        .query_one(sql, (), |row| row.get(0))
-        .unwrap();
+    let conn = db.rusqlite_connection();
+    let res: String = conn.query_one(sql, (), |row| row.get(0)).unwrap();
     expect![[r#"CREATE TABLE "item" ("id" INTEGER PRIMARY KEY, "quality" TEXT NOT NULL CHECK ("quality" IN ('bar', 'foo'))) STRICT"#]].assert_eq(&res);
+
+    let sql = "SELECT quality FROM item";
+    let res: String = conn.query_one(sql, (), |row| row.get(0)).unwrap();
+    assert_eq!(res, "foo");
 }
 
 #[test]
