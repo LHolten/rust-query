@@ -1,9 +1,16 @@
 use std::{collections::HashMap, convert::Infallible, marker::PhantomData, ops::Deref};
 
+use rusqlite::ErrorCode;
+
 use crate::{
     Lazy, Table, TableRow, Transaction, aggregate,
-    lower::{self, JoinableTableWithId, list_writer::Alias},
-    transaction::try_insert_private,
+    lower::{
+        self, JoinableTableWithId, emit,
+        list_writer::{Alias, ListWriter},
+        ord_rc::OrdRc,
+    },
+    private::Reader,
+    transaction::TXN,
 };
 
 pub trait Migrateable: Table<MigrateFrom: Table<Schema = Self::FromSchema>> {
@@ -12,7 +19,9 @@ pub trait Migrateable: Table<MigrateFrom: Table<Schema = Self::FromSchema>> {
     type MigrateConflict;
 
     #[doc(hidden)]
-    fn prepare(val: Self::Migration, prev: Lazy<'_, Self::MigrateFrom>) -> Self;
+    const COPY: &'static [&'static str];
+    #[doc(hidden)]
+    fn prepare(val: Self::Migration, f: &mut Reader);
     #[doc(hidden)]
     fn map_conflict(val: TableRow<Self::MigrateFrom>) -> Self::MigrateConflict;
 }
@@ -88,14 +97,10 @@ impl<FromSchema: 'static> TransactionMigrate<FromSchema> {
         // See https://sqlite.org/isolation.html for more information.
         for row in self.unmigrated::<T>(new_name) {
             if let Some(new) = f(self.lazy(row)) {
-                // TODO: deduplicate this self.lazy call
-                let val = T::prepare(new, self.lazy(row));
-                try_insert_private::<T>(
-                    lower::JoinableTable::Tmp(new_name),
-                    Some(row.inner.idx),
-                    val,
-                )
-                .map_err(|_| T::map_conflict(row))?;
+                let mut reader = Reader::default();
+                T::prepare(new, &mut reader);
+                try_insert_migrated::<T>(new_name, row, reader)
+                    .map_err(|()| T::map_conflict(row))?;
             };
         }
 
@@ -127,6 +132,61 @@ impl<FromSchema: 'static> TransactionMigrate<FromSchema> {
     ) -> Migrated<'static, T> {
         let Ok(res) = self.migrate(f);
         res
+    }
+}
+
+fn try_insert_migrated<T: Migrateable>(
+    new_name: lower::TmpTable,
+    row: TableRow<T::MigrateFrom>,
+    reader: Reader,
+) -> Result<(), ()> {
+    let mut stmt = emit::Stmt::default();
+    stmt.write("INSERT INTO ");
+    lower::JoinableTable::Tmp(new_name).emit(&mut stmt);
+
+    stmt.write(" (");
+    let mut list = ListWriter::new(&mut stmt, ", ");
+    list.item().write(Alias(T::ID));
+    for col in T::COPY {
+        list.item().write(Alias(col));
+    }
+    for (new, _val) in &reader.builder {
+        list.item().write(Alias(new));
+    }
+
+    stmt.write(") SELECT ");
+    let mut list = ListWriter::new(&mut stmt, ", ");
+    list.item().write(Alias(T::MigrateFrom::ID));
+    for col in T::COPY {
+        list.item().write(Alias(col));
+    }
+    for (_new, val) in &reader.builder {
+        list.item().write_param(val);
+    }
+
+    stmt.write(format_args!(
+        " FROM {} WHERE {} = ",
+        Alias(T::MigrateFrom::NAME),
+        Alias(T::MigrateFrom::ID)
+    ));
+    stmt.write_param(&OrdRc::new(row.inner.idx));
+
+    let res = TXN.with_borrow(|txn| {
+        let txn = txn.as_ref().unwrap().get();
+
+        let mut statement = txn.prepare_cached(&stmt.sql).unwrap();
+        statement.execute(rusqlite::params_from_iter(stmt.params))
+    });
+
+    match res {
+        Ok(1) => Ok(()),
+        Ok(n) => panic!("expected to insert one row, but inserted {n}"),
+        Err(rusqlite::Error::SqliteFailure(kind, _))
+            if kind.code == ErrorCode::ConstraintViolation =>
+        {
+            Err(())
+        }
+        Err(err) => panic!("{err:?}"),
     }
 }
 

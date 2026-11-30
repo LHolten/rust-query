@@ -5,21 +5,7 @@ use crate::{
 };
 
 pub type LazyOf<'t, T> = <T as WrapTyp>::Wrap<<<T as DbTypOpt>::Actual as DbTyp>::Lazy<'t>>;
-pub type FromLazyOf<'x, T> =
-    <T as WrapTyp>::Wrap<<<<T as DbTypOpt>::Actual as StorableTyp>::Prev as DbTyp>::Lazy<'x>>;
 pub type PrevOf<T> = <T as WrapTyp>::Wrap<<<T as DbTypOpt>::Actual as StorableTyp>::Prev>;
-
-pub fn migrate<T: DbTypOpt<Actual: StorableTyp>>(prev: PrevOf<T>) -> T {
-    T::from_option::<T::Actual>(T::to_option(prev).map(|prev: PrevOf<T::Actual>| {
-        let val: rusqlite::types::Value = prev.out_to_value().into();
-        T::Actual::from_sql(<T::Actual as DbTyp>::Base::base_from_sql((&val).into()))
-    }))
-    .unwrap()
-}
-
-pub fn from_lazy<T: DbTypOpt<Actual: StorableTyp>>(lazy: &FromLazyOf<'_, T>) -> T {
-    T::from_option::<T::Actual>(T::to_option(T::as_ref(lazy)).map(StorableTyp::from_lazy)).unwrap()
-}
 
 pub fn out_to_lazy<'t, T: DbTypOpt>(val: T) -> LazyOf<'t, T> {
     T::from_option(T::to_option::<T::Actual>(val).map(DbTyp::out_to_lazy)).unwrap()
@@ -34,7 +20,6 @@ pub trait WrapTyp: Sized + 'static {
     type Wrap<X>;
     fn to_option<X>(val: Self::Wrap<X>) -> Option<X>;
     fn from_option<X>(val: Option<X>) -> Option<Self::Wrap<X>>;
-    fn as_ref<X>(val: &Self::Wrap<X>) -> Self::Wrap<&X>;
 }
 impl<T: DbTyp> WrapTyp for T {
     type Wrap<X> = X;
@@ -42,9 +27,6 @@ impl<T: DbTyp> WrapTyp for T {
         Some(val)
     }
     fn from_option<X>(val: Option<X>) -> Option<Self::Wrap<X>> {
-        val
-    }
-    fn as_ref<X>(val: &X) -> &X {
         val
     }
 }
@@ -55,9 +37,6 @@ impl<T: DbTyp> WrapTyp for Option<T> {
     }
     fn from_option<X>(val: Option<X>) -> Option<Self::Wrap<X>> {
         Some(val)
-    }
-    fn as_ref<X>(val: &Option<X>) -> Option<&X> {
-        val.as_ref()
     }
 }
 
@@ -100,7 +79,6 @@ pub trait StorableTyp: DbTyp {
     fn check(_col: &str) -> Option<String>;
 
     type Prev: DbTyp;
-    fn from_lazy(lazy: &<Self::Prev as DbTyp>::Lazy<'_>) -> Self;
 }
 
 pub trait BaseTyp: Into<rusqlite::types::Value> {
@@ -171,10 +149,6 @@ impl<T: Table<Referer = ()>> StorableTyp for TableRow<T> {
     }
 
     type Prev = TableRow<T::MigrateFrom>;
-
-    fn from_lazy(lazy: &crate::Lazy<'_, T::MigrateFrom>) -> Self {
-        TableRow::migrate_row(lazy.table_row())
-    }
 }
 
 macro_rules! impl_typ {

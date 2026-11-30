@@ -187,8 +187,8 @@ pub mod private {
     pub use crate::schema::from_macro::{SchemaType, TypBuilder};
     pub use crate::schema::tokenizer::{Token, get_token};
     pub use crate::value::{
-        BaseTyp, DbTyp, DbTypOpt, LazyOf, PrevOf, StorableTyp, db_typ_to_expr, from_lazy, migrate,
-        new_column, out_to_lazy, unique_from_joinable,
+        BaseTyp, DbTyp, DbTypOpt, LazyOf, PrevOf, StorableTyp, db_typ_to_expr, new_column,
+        out_to_lazy, unique_from_joinable,
     };
     pub use crate::writable::Reader;
 

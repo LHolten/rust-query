@@ -28,9 +28,6 @@ macro_rules! refinement_typ {
                 $(f = |x| Some($check(x));)?
                 f($crate::private::Alias(col))
             }
-            fn from_lazy(lazy: &Self) -> Self {
-                lazy.clone()
-            }
         }
 
         $(#[$attr])*

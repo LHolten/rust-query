@@ -291,7 +291,7 @@ impl<S: 'static> Transaction<S> {
     /// # });
     /// ```
     pub fn insert<T: Table<Schema = S>>(&mut self, val: T) -> Result<TableRow<T>, T::Conflict> {
-        try_insert_private(lower::JoinableTable::Table(T::NAME, None), None, val)
+        try_insert_private(val)
     }
 
     /// This is a convenience function to make using [Transaction::insert]
@@ -444,16 +444,10 @@ impl<S: Schema> TransactionWeak<S> {
     }
 }
 
-pub fn try_insert_private<T: Table>(
-    table: lower::JoinableTable,
-    idx: Option<i64>,
-    val: T,
-) -> Result<TableRow<T>, T::Conflict> {
+fn try_insert_private<T: Table>(val: T) -> Result<TableRow<T>, T::Conflict> {
+    let table = lower::JoinableTable::Table(T::NAME, None);
     let mut reader = Reader::default();
     T::read(&val, &mut reader);
-    if let Some(idx) = idx {
-        reader.col::<i64>(T::ID, idx);
-    }
 
     let mut stmt = emit::Stmt::default();
     stmt.write("INSERT INTO ");
@@ -463,17 +457,15 @@ pub fn try_insert_private<T: Table>(
         // values always has at least one column, so we leave it out when there are no columns
         stmt.write(" DEFAULT VALUES");
     } else {
-        let (col_names, col_exprs): (Vec<_>, Vec<_>) = reader.builder.clone().into_iter().collect();
-
         stmt.write(" (");
         let mut list = ListWriter::new(&mut stmt, ", ");
-        for col in col_names {
+        for (col, _val) in &reader.builder {
             list.item().write(Alias(col));
         }
         stmt.write(") VALUES (");
         let mut list = ListWriter::new(&mut stmt, ", ");
-        for val in col_exprs {
-            list.item().write_param(&val);
+        for (_col, val) in &reader.builder {
+            list.item().write_param(val);
         }
         stmt.write(")");
     }
@@ -494,12 +486,7 @@ pub fn try_insert_private<T: Table>(
     });
 
     match res {
-        Ok(id) => {
-            if let Some(idx) = idx {
-                assert_eq!(idx, id.inner.idx);
-            }
-            Ok(id)
-        }
+        Ok(id) => Ok(id),
         Err(rusqlite::Error::SqliteFailure(kind, Some(msg)))
             if kind.code == ErrorCode::ConstraintViolation =>
         {

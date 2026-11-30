@@ -89,7 +89,8 @@ fn define_table_migration(
     table_ident.set_span(Span::call_site());
 
     let mut alter_ident = vec![];
-    let mut old_ident = vec![];
+    let mut alter_name = vec![];
+    let mut copy_name = vec![];
     let mut alter_typ = vec![];
     let mut alter_tmp = vec![];
 
@@ -97,9 +98,8 @@ fn define_table_migration(
     let mut conflict_from = quote! {::std::unreachable!()};
 
     for (i, col) in &table.columns {
-        let col_ident = &col.name.ident;
         if prev_columns.contains_key(i) {
-            old_ident.push(col_ident);
+            copy_name.push(&col.name.str);
         } else {
             let mut unique_columns = table.indices.iter().flat_map(|u| &u.columns);
             if unique_columns.any(|c| c == i) {
@@ -107,7 +107,8 @@ fn define_table_migration(
                 conflict_from = quote! {val};
             }
 
-            alter_ident.push(col_ident);
+            alter_ident.push(&col.name.ident);
+            alter_name.push(&col.name.str);
             alter_typ.push(&col.typ);
             alter_tmp.push(format_ident!("_{table_ident}{i}"))
         }
@@ -129,15 +130,10 @@ fn define_table_migration(
             type FromSchema = <Self::MigrateFrom as ::rust_query::Table>::Schema;
             type MigrateConflict = #migration_conflict;
 
-            fn prepare(
-                val: Self::Migration,
-                prev: ::rust_query::Lazy<'_, Self::MigrateFrom>,
-            ) -> Self {
-                let prev = ::std::ops::Deref::deref(&prev);
-                Self {
-                    #(#old_ident: ::rust_query::private::from_lazy(&prev.#old_ident),)*
-                    #(#alter_ident: ::rust_query::private::migrate(val.#alter_ident),)*
-                }
+            const COPY: &'static [&'static str] = &[#(#copy_name),*];
+
+            fn prepare(val: Self::Migration, f: &mut ::rust_query::private::Reader) {
+                #(f.col(#alter_name, val.#alter_ident);)*
             }
 
             fn map_conflict(val: ::rust_query::TableRow<Self::MigrateFrom>) -> Self::MigrateConflict {
