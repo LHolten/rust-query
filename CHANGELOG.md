@@ -4,11 +4,16 @@
 - Fixed `#[index]` on `Option` columns, it was not implemented correctly and
   would not return `None` rows.
 - `TableRow` can now also be compared and sorted inside `Expr`.
+- Optimized migrations to not pass unchanged columns through Rust.
+- Added `jiff-1` feature for `jiff` 1.0 support.
 
 ## Breaking
 
 - Removed lifetime generic from `Mutable` and give out a reference to it instead.
-- Replaced `jiff-02` feature with `jiff-1`.
+- Removed `jiff-02` feature, `jiff` 0.2 is no longer supported.
+  Supporting multiple datetime libraries turned out to be a bit harder than expected.
+  It should be possible to do if there is interest, but in this case it does not seem worth it.
+- Upgraded `rusqlite` from `0.40` to `0.43`.
 
 # 0.10.0
 
