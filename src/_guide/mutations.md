@@ -26,11 +26,11 @@ fn insert_record(txn: &mut Transaction<MySchema>) {
 }
 ```
 
-What is interesting is that there is `Transaction::insert` and `Transaction::insert_ok`.
-`Transaction::insert_ok` is useful for tables that do not have unique constraints, so it can just give you the `TableRow`.
-If there are unique constraints, then you have to use `Transaction::insert`, which returns `Result` for when there is a conflict.
+What is interesting is that there is [Transaction::insert] and [Transaction::insert_ok].
+[Transaction::insert_ok] is useful for tables that do not have unique constraints, so it can just give you the [TableRow].
+If there are unique constraints, then you have to use [Transaction::insert], which returns [Result] for when there is a conflict.
 
-When there is only one unique constraint, then you also have the option to use `Transaction::find_or_insert`.
+When there is only one unique constraint, then you also have the option to use [Transaction::find_or_insert].
 That method is useful if you just want to make sure something exists, before doing more operations on it.
 
 ```rust
@@ -69,10 +69,10 @@ fn create_user(txn: &mut Transaction<MySchema>) {
 
 ## Updates
 
-Updates are always done using the `Mutable` type that you get from calling `TransactionScope::mutable`.
+Updates are always done using the [Mutable] type that you get from calling [TransactionScope::mutable].
 
 If what you have is a `&mut Transaction`, then the first thing you need to do is enter a new transaction scope
-with `Transaction::scope`. That will give you the `TransactionScope` that you need.
+with [Transaction::scope]. That will give you the [TransactionScope] that you need.
 
 ```rust
 # use rust_query::{TableRow, Transaction, TransactionScope};
@@ -84,10 +84,10 @@ fn update_with_txn(txn: &mut Transaction<MySchema>) {
 }
 ```
 
-The only reason that `&mut Transaction` exists at all is to allow downgrading with `Transaction::downgrade`.
-That gives a `TransactionWeak` that can be used to delete rows, see the section below.
+The only reason that `&mut Transaction` exists at all is to allow downgrading with [Transaction::downgrade].
+That gives a [TransactionWeak] that can be used to delete rows, see the section below.
 
-Usage of the `Mutable` type is really straigtforward:
+Usage of the [Mutable] type is really straigtforward:
 
 ```rust
 # use rust_query::{TableRow, Transaction, TransactionScope};
@@ -130,12 +130,12 @@ fn delete_with_txn(txn: &'static mut Transaction<MySchema>) {
 }
 ```
 
-`TransactionWeak` is the type that allows deletions.
-Again we have `TransactionWeak::delete` and `TransactionWeak::delete_ok` as an infallible version.
+[TransactionWeak] is the type that allows deletions.
+Again we have [TransactionWeak::delete] and [TransactionWeak::delete_ok] as an infallible version.
 The infallible version can only be used for tables that have a `#[no_reference]` annotation.
 Those tables can not be referenced and as such deleting from them can never give an error.
 For tables that do not have this annotation, you must handle potential foreign key violations because
-`TransactionWeak` returns a `Result`.
+[TransactionWeak] returns a [Result].
 
 ```rust
 # use rust_query::{TableRow, Transaction, TransactionScope};
