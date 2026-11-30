@@ -147,8 +147,8 @@ pub use rust_query_macros::FromExpr;
 ///
 /// For an enum like
 /// ```rust
-/// # use rust_query::StorableTyp;
-/// #[derive(StorableTyp)]
+/// # use rust_query::Column;
+/// #[derive(Column)]
 /// enum Status {
 ///     Pending,
 ///     Done,
@@ -160,7 +160,7 @@ pub use rust_query_macros::FromExpr;
 ///
 /// The derive will also implement [IntoExpr] for your type to make it possible to use it in queries.
 /// Of course it is also possible to retrieve the type from the database with [FromExpr], [Lazy] etc.
-pub use rust_query_macros::StorableTyp;
+pub use rust_query_macros::Column;
 
 use crate::error::FromConflict;
 

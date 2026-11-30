@@ -1,10 +1,10 @@
 use expect_test::expect;
 use rust_query::{
-    Database, IntoExpr, StorableTyp,
+    Column, Database, IntoExpr,
     migration::{Config, schema},
 };
 
-#[derive(Debug, PartialEq, StorableTyp)]
+#[derive(Debug, PartialEq, Column)]
 pub enum Quality {
     Foo,
     Bar,

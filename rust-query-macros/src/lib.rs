@@ -49,7 +49,7 @@ pub fn from_expr_macro(item: proc_macro::TokenStream) -> proc_macro::TokenStream
     .into()
 }
 
-#[proc_macro_derive(StorableTyp)]
+#[proc_macro_derive(Column)]
 pub fn refinement_derive(item: proc_macro::TokenStream) -> proc_macro::TokenStream {
     let item = syn::parse_macro_input!(item as ItemEnum);
     match refinement::expand_refinement(item) {
